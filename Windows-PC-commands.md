@@ -1,4 +1,4 @@
-# Windows Security & Monitoring Cheat Sheet
+# Windows Security & Monitoring 
 
 ## PowerShell Commands
 
