@@ -72,8 +72,14 @@ sha256sum /bin/ls
 # Lister règles pare-feu (iptables)
 sudo iptables -L -v -n
 
+# certains systèmes utilisent nftables
+sudo nft list ruleset
+
 # Avec ufw
 sudo ufw status verbose
+
+# si inactif
+sudo ufw enable
 
 # Autoriser port TCP 22 entrant
 sudo ufw allow 22/tcp
@@ -86,10 +92,12 @@ sudo ufw delete allow 22/tcp
 # Voir journaux système (systemd journal)
 journalctl -n 20
 journalctl -u ssh --since "10 min ago"
+# pour trouver les unités de systemd
+systemctl list-units --type=service
+
 
 # Voir authentifications (connexions, sudo)
-sudo tail -f /var/log/auth.log   # Debian/Ubuntu
-sudo tail -f /var/log/secure     # RHEL/CentOS
+sudo tail -f /var/log/auth.log  
 ```
 
 ## Équivalent Registre Windows
@@ -106,9 +114,7 @@ Linux n’a pas de registre centralisé. Les configurations sont dans des fichie
 
 - iptables ou nftables (bas-niveau).
 
-- ufw (Ubuntu/Debian simple).
-
-- firewalld (CentOS/RHEL).
+- ufw 
 
 Concepts identiques : règles entrantes vs sortantes (outbound rules vs inbound rules)
 
@@ -150,14 +156,13 @@ sudo auditctl -l
 sudo auditctl -w /etc/passwd -p war -k passwd_changes
 
 # Consulter journaux
-sudo ausearch -k passwd_changes
+sudo ausearch -k passwd_changes # regarde quand le dossier /etc/passwd a été accédé.
 ```
-
-## Exemple sysdig
+## Exemple acct
 ```bash
-# Derniers 50 processus créés
-sudo sysdig evt.type=execve | head -n 50
+# résumé des commandes: nombre d’exécutions, temps CPU total et commandes.
+sudo sa
 
-# Dernières 50 connexions réseau
-sudo sysdig evt.type=connect | head -n 50
+# dernières commandes exécutées
+sudo lastcomm
 ```
