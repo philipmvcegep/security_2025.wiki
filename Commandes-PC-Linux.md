@@ -1,0 +1,161 @@
+# Linux Sécurité & Surveillance
+
+## Processus & Services
+```bash
+# Lister tous les processus en cours (détaillés)
+ps aux --sort=-%mem
+
+# Obtenir un processus spécifique par nom
+pgrep -a firefox
+
+# Tuer un processus par nom ou PID
+pkill -9 firefox
+kill -9 <PID>
+
+# Lister tous les services et leur statut (systemd)
+systemctl list-unit-files --type=service
+systemctl status ssh
+
+# Démarrer ou arrêter un service
+sudo systemctl start ssh
+sudo systemctl stop ssh
+```
+
+## Réseau
+```bash
+# Lister toutes les connexions TCP actives et ports à l'écoute
+ss -tulnp
+
+# Version classique netstat (si installé)
+netstat -tulnp
+
+# Recherche DNS
+dig google.com A
+nslookup google.com
+host google.com
+
+# Associer PID à processus
+ls -l /proc/<PID>/exe
+```
+
+## Démarrage automatique et persistence
+```bash
+# Vérifier les entrées d'autostart spécifiques à l'utilisateur
+ls ~/.config/autostart/
+
+# Vérifier l'autostart global
+ls /etc/xdg/autostart/
+
+# Tâches cron (méthode de persistance)
+crontab -l
+sudo crontab -l
+ls /etc/cron.*
+
+# Ajouter une tâche cron (script au démarrage)
+(crontab -l 2>/dev/null; echo "@reboot /usr/bin/gedit") | crontab -
+```
+
+## Fichiers et hachage
+```bash
+# Lister fichiers dans un répertoire avec taille
+ls -lh /bin
+
+# Obtenir hash SHA256 d'un fichier
+sha256sum /bin/ls
+```
+
+## Règles de pare-feu
+
+```bash
+# Lister règles pare-feu (iptables)
+sudo iptables -L -v -n
+
+# Avec ufw
+sudo ufw status verbose
+
+# Autoriser port TCP 22 entrant
+sudo ufw allow 22/tcp
+
+# Supprimer règle
+sudo ufw delete allow 22/tcp
+```
+## Journaux système 
+```bash
+# Voir journaux système (systemd journal)
+journalctl -n 20
+journalctl -u ssh --since "10 min ago"
+
+# Voir authentifications (connexions, sudo)
+sudo tail -f /var/log/auth.log   # Debian/Ubuntu
+sudo tail -f /var/log/secure     # RHEL/CentOS
+```
+
+## Équivalent Registre Windows
+
+Linux n’a pas de registre centralisé. Les configurations sont dans des fichiers texte :
+
+- Système global : /etc/
+
+- Spécifique utilisateur : fichiers cachés ~/.config/, ~/.bashrc, etc.
+
+- Démarrage : /etc/systemd/system/, /etc/init.d/, crontab.
+
+## Pare-feu (Linux)
+
+- iptables ou nftables (bas-niveau).
+
+- ufw (Ubuntu/Debian simple).
+
+- firewalld (CentOS/RHEL).
+
+Concepts identiques : règles entrantes vs sortantes (outbound rules vs inbound rules)
+
+## Visualisation des Événements
+
+Pas de GUI comme Event Viewer, mais logs dans :
+
+- /var/log/syslog
+
+- /var/log/auth.log
+
+- /var/log/kern.log
+
+Utiliser journalctl pour les consulter.
+
+## Équivalent Sysmon
+
+Outils Linux similaires :
+
+- auditd → surveille syscalls, connexions, fichiers.
+
+- sysdig → surveillance processus + appels système.
+
+- falco → moteur de règles basé sur sysdig.
+
+- psacct/acct → suivi des processus.
+
+
+## Exemple autitd
+```bash
+# Installer et activer
+sudo apt install auditd -y
+sudo systemctl enable --now auditd
+
+# Lister règles audit
+sudo auditctl -l
+
+# Ajouter règle : surveiller /etc/passwd
+sudo auditctl -w /etc/passwd -p war -k passwd_changes
+
+# Consulter journaux
+sudo ausearch -k passwd_changes
+```
+
+## Exemple sysdig
+```bash
+# Derniers 50 processus créés
+sudo sysdig evt.type=execve | head -n 50
+
+# Dernières 50 connexions réseau
+sudo sysdig evt.type=connect | head -n 50
+```
