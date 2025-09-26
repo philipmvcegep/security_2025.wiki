@@ -7,10 +7,10 @@ ps aux a --sort=-%mem
 
 # Obtenir un processus spécifique par nom
 pgrep (-a) (-f) firefox # f: tous les PIDs dans la ligne de commande a: détails
-pidof -firefox  # fichiers binaires
+pidof firefox  # fichiers binaires
 
 # Tuer un processus par nom ou PID
-pkill -9 firefox
+pkill -9 firefox (-15 est poli, -9 tue, -19 pause et -18 reprend)
 kill -9 <PID>
 
 # Lister tous les services et leur statut (systemd)
@@ -18,17 +18,17 @@ systemctl list-unit-files --type=service
 systemctl status ssh
 
 # Démarrer ou arrêter un service
-sudo systemctl start ssh
+sudo systemctl start ssh # systemctl est un daemon qui contrôle les services en arrière-plan
 sudo systemctl stop ssh
 ```
 
 ## Réseau
 ```bash
 # Lister toutes les connexions TCP actives et ports à l'écoute
-ss -tulnp
+sudo ss -tulnp
 
 # Version classique netstat (si installé)
-netstat -tulnp
+sudo netstat -tulnp
 
 # Recherche DNS
 dig google.com A
@@ -36,21 +36,22 @@ nslookup google.com
 host google.com
 
 # Associer PID à processus
-ls -l /proc/<PID>/exe
+ls -l /proc/<PID>/exe # /proc est un lien symbolique (symlink) -> on retrouve le vrai fichier
 ```
 
 ## Démarrage automatique et persistence
 ```bash
 # Vérifier les entrées d'autostart spécifiques à l'utilisateur
 ls ~/.config/autostart/
+# il est possible que le dossier ne soit pas encore créé pour le user.
 
 # Vérifier l'autostart global
 ls /etc/xdg/autostart/
 
-# Tâches cron (méthode de persistance)
+# Tâches cron (méthode de persistence / tâches planifiées)
 crontab -l
 sudo crontab -l
-ls /etc/cron.*
+ls /etc/cron.* # tâches exécutées quotidiennement, hebdo, etc. 
 
 # Ajouter une tâche cron (script au démarrage)
 (crontab -l 2>/dev/null; echo "@reboot /usr/bin/gedit") | crontab -
@@ -59,7 +60,7 @@ ls /etc/cron.*
 ## Fichiers et hachage
 ```bash
 # Lister fichiers dans un répertoire avec taille
-ls -lh /bin
+ls -lh /etc
 
 # Obtenir hash SHA256 d'un fichier
 sha256sum /bin/ls
