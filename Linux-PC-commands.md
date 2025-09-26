@@ -3,10 +3,11 @@
 ## Processus & Services
 ```bash
 # Lister tous les processus en cours (détaillés)
-ps aux --sort=-%mem
+ps aux a --sort=-%mem
 
 # Obtenir un processus spécifique par nom
-pgrep -a firefox
+pgrep (-a) (-f) firefox # f: tous les PIDs dans la ligne de commande a: détails
+pidof -firefox  # fichiers binaires
 
 # Tuer un processus par nom ou PID
 pkill -9 firefox
