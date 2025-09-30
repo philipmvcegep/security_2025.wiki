@@ -1,3 +1,3 @@
 
 Cloudflare
-https://www.informatiquenews.fr/nouveau-record-cloudflare-bloque-une-attaque-ddos-historique-de-73-tbps-105696
+https://blog.cloudflare.com/fr-fr/defending-the-internet-how-cloudflare-blocked-a-monumental-7-3-tbps-ddos/
