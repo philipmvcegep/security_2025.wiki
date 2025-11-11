@@ -105,7 +105,7 @@ Ce script envoie en boucle de fausses réponses ARP pour tromper la Victime (B) 
 ```bash
 # Lancer le script d'empoisonnement en arrière-plan ou dans un terminal dédié
 # Le script doit prendre l'IP de la Victime et l'IP du Routeur en arguments.
-python3 arp_poison.py --target 192.168.10.20 --gateway 192.168.10.1 <interface_name>
+python3 arp_poison.py <target_ip> <gateway_IP> <gateway_MAC>
 ```
 
 2. Le Script de Sniffing de Trafic (traffic_sniff.py)
