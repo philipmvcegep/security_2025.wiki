@@ -154,3 +154,17 @@ ping 192.168.10.1 -c 3
 
 Résultat attendu : Les paquets envoyés par la Victime (Kali B) vers le Routeur (Linux C) transiteront par Kali A, et le Terminal 2 de Kali A affichera le contenu des paquets sniffés.
 
+## configs additionnelles pour la passerelle et protocole HTTP/S:
+
+# 1. Obtention d'une IP valide de votre routeur physique via DHCP (eth1)
+sudo dhclient eth1
+
+# 2. ACTIVER le transfert IP (Rôle de Routeur)
+sudo sysctl -w net.ipv4.ip_forward=1
+
+# 3. ACTIVER le Masquerading (NAT) pour la sortie Internet via eth1
+sudo iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+
+# 4. Autoriser le trafic à traverser le routeur
+sudo iptables -A FORWARD -i eth0 -o eth1 -j ACCEPT
+sudo iptables -A FORWARD -i eth1 -o eth0 -m state --state RELATED,ESTABLISHED -j ACCEPT
